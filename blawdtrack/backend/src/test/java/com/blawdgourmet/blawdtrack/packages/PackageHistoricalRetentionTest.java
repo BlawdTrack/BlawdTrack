@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -101,7 +102,8 @@ class PackageHistoricalRetentionTest {
                 .andExpect(jsonPath("$[0].assignedCourier").value("Mensajero Histórico"))
                 .andExpect(jsonPath("$[0].status").value("DELIVERED"))
                 .andExpect(jsonPath("$[0].totalCost").value(36.00))
-                .andExpect(jsonPath("$[0].lastStatusChangeAt").value(sixMonthsAgo.toString()));
+                .andExpect(jsonPath("$[0].lastStatusChangeAt")
+                        .value(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(sixMonthsAgo)));
     }
 
     @Test
@@ -123,7 +125,8 @@ class PackageHistoricalRetentionTest {
         mvc.perform(get("/api/v1/packages/" + SEVEN_MONTHS_SHIPMENT + "/history")
                         .header("Authorization", "Bearer " + token(admin)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].timestamp").value(sevenMonthsAgo.toString()))
+                .andExpect(jsonPath("$[0].timestamp")
+                        .value(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(sevenMonthsAgo)))
                 .andExpect(jsonPath("$[0].newStatus").value("ENTREGADO"));
     }
 
