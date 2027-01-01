@@ -255,9 +255,9 @@ class PackageCourierWorkloadEndpointTest {
         return packages.saveAndFlush(pkg);
     }
 
-    private DeliveryPackageItem item(String quantity, String unitPrice) {
+    private DeliveryPackageItem item(int quantity, String unitPrice) {
         return DeliveryPackageItem.builder()
-                .quantity(new BigDecimal(quantity))
+                .quantity(BigDecimal.valueOf(quantity))
                 .unitPrice(new BigDecimal(unitPrice))
                 .build();
     }
