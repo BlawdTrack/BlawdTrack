@@ -196,6 +196,11 @@ class PackageCourierWorkloadEndpointTest {
 
         mvc.perform(get(URL).param("endDate", "2026-06-14").header("Authorization", token))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].shipmentNumber").value("ENV-W003"));
+
+        mvc.perform(get(URL).param("endDate", "2026-06-15").header("Authorization", token))
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[*].shipmentNumber").value(
                         org.hamcrest.Matchers.containsInAnyOrder("ENV-W001", "ENV-W003")));
